@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - شركة الجودة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f0f5f0;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: #fff;
+            padding: 20px 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header h1 { font-weight: 800; font-size: 24px; margin: 0; }
+        .header h1 i { color: #D4AF37; }
+        .header .badge-admin { background: #D4AF37; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 12px; }
+        .header .btn-logout { background: rgba(255,255,255,0.15); color: #fff; border: none; padding: 8px 18px; border-radius: 30px; transition: 0.3s; }
+        .header .btn-logout:hover { background: #dc3545; }
+
+        .nav-tabs-custom {
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .nav-tabs-custom a {
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .nav-tabs-custom a:hover { background: #e8f5e9; color: #2E7D32; }
+        .nav-tabs-custom a.active { background: #2E7D32; color: #fff; }
+        .nav-tabs-custom a i { margin-left: 8px; }
+
+        .stats-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 12px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-bottom: 4px solid #2E7D32;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .stats-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+        .stats-card i { font-size: 28px; color: #D4AF37; margin-bottom: 6px; }
+        .stats-card h2 { color: #2E7D32; font-weight: 800; font-size: 26px; margin: 0; }
+        .stats-card p { color: #888; margin: 0; font-size: 13px; }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .table-container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        .table-container table { width: 100%; border-collapse: collapse; }
+        .table-container th {
+            background: #2E7D32;
+            color: #fff;
+            padding: 12px 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+        .table-container td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e8f5e9;
+            vertical-align: middle;
+        }
+        .table-container tr:hover { background: #f8fdf8; }
+
+        .btn-sm {
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+        .btn-sm.btn-danger { background: #dc3545; color: #fff; }
+        .btn-sm.btn-danger:hover { background: #b02a37; }
+        .btn-sm.btn-success { background: #2E7D32; color: #fff; }
+        .btn-sm.btn-success:hover { background: #1B5E20; }
+        .btn-sm.btn-warning { background: #D4AF37; color: #fff; }
+        .btn-sm.btn-warning:hover { background: #b8952e; }
+        .btn-sm.btn-primary { background: #0d6efd; color: #fff; }
+        .btn-sm.btn-primary:hover { background: #0a58ca; }
+
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .form-card .form-control {
+            border-radius: 12px;
+            padding: 10px 16px;
+            border: 2px solid #e8f5e9;
+            font-family: 'Cairo', sans-serif;
+        }
+        .form-card .form-control:focus {
+            border-color: #2E7D32;
+            box-shadow: 0 0 0 4px rgba(46,125,50,0.1);
+        }
+        .form-card .btn-submit {
+            background: #2E7D32;
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+        }
+        .form-card .btn-submit:hover { background: #1B5E20; }
+
+        .badge-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .badge-status.active { background: #e8f5e9; color: #2E7D32; }
+        .badge-status.inactive { background: #ffebee; color: #c62828; }
+        .badge-status.pending { background: #fff3e0; color: #e65100; }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+        }
+        .empty-state i { font-size: 50px; color: #ddd; margin-bottom: 12px; }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; text-align: center; }
+            .header h1 { font-size: 18px; }
+            .nav-tabs-custom { justify-content: center; }
+            .nav-tabs-custom a { font-size: 12px; padding: 6px 12px; }
+            .stats-card { padding: 12px; }
+            .stats-card h2 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div>
+        <h1><i class="fa-solid fa-leaf"></i> لوحة تحكم شركة الجودة</h1>
+        <p style="opacity:0.7; margin:0; font-size:13px;">إدارة الموقع بالكامل من مكان واحد</p>
+    </div>
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span id="userDisplay"><i class="fa-regular fa-user"></i> <span id="userName">Admin</span></span>
+        <span class="badge-admin" id="userRole">أدمن</span>
+        <button class="btn-logout" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> خروج</button>
+    </div>
+</div>
+
+<!-- ===== TABS ===== -->
+<div class="nav-tabs-custom">
+    <a class="active" onclick="showTab('dashboard')"><i class="fa-solid fa-gauge-high"></i> الرئيسية</a>
+    <a onclick="showTab('messages')"><i class="fa-regular fa-envelope"></i> الرسائل</a>
+    <a onclick="showTab('users')"><i class="fa-regular fa-user"></i> المستخدمين</a>
+    <a onclick="showTab('products')"><i class="fa-solid fa-box"></i> المنتجات</a>
+    <a onclick="showTab('gallery')"><i class="fa-regular fa-image"></i> المعرض</a>
+    <a onclick="showTab('reviews')"><i class="fa-regular fa-star"></i> التقييمات</a>
+    <a onclick="showTab('settings')"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+</div>
+
+<!-- ============================================================ -->
+<!-- DASHBOARD -->
+<!-- ============================================================ -->
+<div id="dashboard" class="section active">
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-envelope"></i><h2 id="totalMessages">0</h2><p>إجمالي الرسائل</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-envelope-open"></i><h2 id="unreadMessages">0</h2><p>غير مقروءة</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-user"></i><h2 id="totalUsers">0</h2><p>المستخدمين</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-solid fa-box"></i><h2 id="totalProducts">0</h2><p>المنتجات</p></div></div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-image"></i><h2 id="totalGallery">0</h2><p>صور المعرض</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-star"></i><h2 id="totalReviews">0</h2><p>التقييمات</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-regular fa-clock"></i><h2 id="todayMessages">0</h2><p>رسائل اليوم</p></div></div>
+        <div class="col-md-3 col-6"><div class="stats-card"><i class="fa-solid fa-check-circle"></i><h2 id="approvedReviews">0</h2><p>تقييمات مقبولة</p></div></div>
+    </div>
+    <div class="text-center">
+        <button class="btn btn-success" onclick="loadDashboard()"><i class="fa-solid fa-rotate"></i> تحديث</button>
+        <button class="btn btn-danger" onclick="deleteAllData()"><i class="fa-regular fa-trash-can"></i> حذف كل البيانات</button>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- MESSAGES -->
+<!-- ============================================================ -->
+<div id="messages" class="section">
+    <div class="text-center mb-3">
+        <button class="btn btn-success" onclick="loadMessages()"><i class="fa-solid fa-rotate"></i> تحديث</button>
+        <button class="btn btn-danger" onclick="deleteAllMessages()"><i class="fa-regular fa-trash-can"></i> حذف الكل</button>
+    </div>
+    <div class="table-container" id="messagesList"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- USERS -->
+<!-- ============================================================ -->
+<div id="users" class="section">
+    <div class="text-center mb-3">
+        <button class="btn btn-success" onclick="loadUsers()"><i class="fa-solid fa-rotate"></i> تحديث</button>
+    </div>
+    <div class="table-container" id="usersList"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PRODUCTS -->
+<!-- ============================================================ -->
+<div id="products" class="section">
+    <div class="form-card">
+        <h5><i class="fa-solid fa-plus text-success"></i> إضافة منتج جديد</h5>
+        <form id="productForm" class="row g-3">
+            <div class="col-md-4"><input type="text" id="pName" class="form-control" placeholder="اسم المنتج" required></div>
+            <div class="col-md-4"><input type="text" id="pDesc" class="form-control" placeholder="الوصف" required></div>
+            <div class="col-md-2"><input type="text" id="pPrice" class="form-control" placeholder="السعر"></div>
+            <div class="col-md-2"><input type="text" id="pCategory" class="form-control" placeholder="التصنيف"></div>
+            <div class="col-md-12"><input type="text" id="pImage" class="form-control" placeholder="رابط الصورة (اختياري)"></div>
+            <div class="col-12"><button type="submit" class="btn-submit">➕ إضافة منتج</button></div>
+        </form>
+    </div>
+    <div class="table-container" id="productsList"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- GALLERY -->
+<!-- ============================================================ -->
+<div id="gallery" class="section">
+    <div class="form-card">
+        <h5><i class="fa-solid fa-plus text-success"></i> إضافة صورة جديدة</h5>
+        <form id="galleryForm" class="row g-3">
+            <div class="col-md-8"><input type="text" id="gImage" class="form-control" placeholder="رابط الصورة" required></div>
+            <div class="col-md-4"><input type="text" id="gTitle" class="form-control" placeholder="عنوان الصورة"></div>
+            <div class="col-12"><button type="submit" class="btn-submit">➕ إضافة صورة</button></div>
+        </form>
+    </div>
+    <div id="galleryList" class="row g-3"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- REVIEWS -->
+<!-- ============================================================ -->
+<div id="reviews" class="section">
+    <div class="text-center mb-3">
+        <button class="btn btn-success" onclick="loadReviews()"><i class="fa-solid fa-rotate"></i> تحديث</button>
+    </div>
+    <div class="table-container" id="reviewsList"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SETTINGS -->
+<!-- ============================================================ -->
+<div id="settings" class="section">
+    <div class="form-card">
+        <h5><i class="fa-solid fa-gear text-success"></i> إعدادات الموقع</h5>
+        <form id="settingsForm" class="row g-3">
+            <div class="col-md-6"><input type="text" id="sSiteName" class="form-control" placeholder="اسم الموقع"></div>
+            <div class="col-md-6"><input type="email" id="sEmail" class="form-control" placeholder="البريد الإلكتروني"></div>
+            <div class="col-md-4"><input type="text" id="sPhone" class="form-control" placeholder="رقم الهاتف"></div>
+            <div class="col-md-4"><input type="text" id="sWhatsapp" class="form-control" placeholder="رقم واتساب"></div>
+            <div class="col-md-4"><input type="text" id="sAddress" class="form-control" placeholder="العنوان"></div>
+            <div class="col-md-6"><input type="text" id="sFacebook" class="form-control" placeholder="رابط فيسبوك"></div>
+            <div class="col-md-6"><input type="text" id="sInstagram" class="form-control" placeholder="رابط إنستاجرام"></div>
+            <div class="col-12"><textarea id="sAbout" class="form-control" rows="3" placeholder="نص عن الشركة"></textarea></div>
+            <div class="col-12"><button type="submit" class="btn-submit">💾 حفظ الإعدادات</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script>
+    const API = 'http://localhost:5000/api';
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    // ===== Check Login =====
+    if (!user || user.role !== 'admin') {
+        window.location.href = '/login';
+    }
+
+    document.getElementById('userName').textContent = user.name || 'Admin';
+    document.getElementById('userRole').textContent = user.role === 'admin' ? 'أدمن' : 'مستخدم';
+
+    // ===== Logout =====
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = '/login';
+    }
+
+    // ===== Show Tab =====
+    function showTab(tab) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-tabs-custom a').forEach(a => a.classList.remove('active'));
+        document.getElementById(tab).classList.add('active');
+        document.querySelector(`.nav-tabs-custom a[onclick="showTab('${tab}')"]`).classList.add('active');
+        
+        if (tab === 'dashboard') loadDashboard();
+        else if (tab === 'messages') loadMessages();
+        else if (tab === 'users') loadUsers();
+        else if (tab === 'products') loadProducts();
+        else if (tab === 'gallery') loadGallery();
+        else if (tab === 'reviews') loadReviews();
+        else if (tab === 'settings') loadSettings();
+    }
+
+    // ============================================================
+    // DASHBOARD
+    // ============================================================
+    async function loadDashboard() {
+        try {
+            const [msgRes, userRes, prodRes, galRes, revRes] = await Promise.all([
+                fetch(`${API}/messages`),
+                fetch(`${API}/users`),
+                fetch(`${API}/products`),
+                fetch(`${API}/gallery`),
+                fetch(`${API}/reviews`)
+            ]);
+            
+            const msgs = (await msgRes.json()).messages || [];
+            const users = (await userRes.json()).users || [];
+            const products = (await prodRes.json()).products || [];
+            const gallery = (await galRes.json()).gallery || [];
+            const reviews = (await revRes.json()).reviews || [];
+
+            document.getElementById('totalMessages').textContent = msgs.length;
+            document.getElementById('unreadMessages').textContent = msgs.filter(m => !m.read).length;
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('totalGallery').textContent = gallery.length;
+            document.getElementById('totalReviews').textContent = reviews.length;
+            
+            const today = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('todayMessages').textContent = msgs.filter(m => m.date && m.date.includes(today)).length;
+            document.getElementById('approvedReviews').textContent = reviews.filter(r => r.approved).length;
+        } catch (e) { console.error(e); }
+    }
+
+    // ============================================================
+    // MESSAGES
+    // ============================================================
+    async function loadMessages() {
+        try {
+            const res = await fetch(`${API}/messages`);
+            const data = await res.json();
+            const messages = data.messages || [];
+            const container = document.getElementById('messagesList');
+            
+            if (messages.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fa-regular fa-envelope"></i><h4>لا توجد رسائل</h4></div>`;
+                return;
+            }
+
+            let html = `<table><thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>المنتج</th><th>الرسالة</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>`;
+            [...messages].reverse().forEach((msg, i) => {
+                html += `<tr>
+                    <td>${i+1}</td>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.phone}</td>
+                    <td>${msg.product || 'غير محدد'}</td>
+                    <td style="max-width:150px;font-size:13px;">${msg.message.substring(0,50)}${msg.message.length > 50 ? '...' : ''}</td>
+                    <td style="font-size:12px;">${msg.date}</td>
+                    <td><span class="badge-status ${msg.read ? 'active' : 'pending'}">${msg.read ? '✅ مقروءة' : '📩 جديدة'}</span></td>
+                    <td>
+                        ${!msg.read ? `<button class="btn-sm btn-success" onclick="markRead(${msg.id})">تعليم كمقروء</button>` : ''}
+                        <button class="btn-sm btn-danger" onclick="deleteMessage(${msg.id})"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (e) { console.error(e); }
+    }
+
+    async function markRead(id) {
+        try {
+            await fetch(`${API}/messages/${id}`, { method: 'PUT' });
+            loadMessages();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    async function deleteMessage(id) {
+        if (!confirm('⚠️ هل أنت متأكد من الحذف؟')) return;
+        try {
+            await fetch(`${API}/messages/${id}`, { method: 'DELETE' });
+            loadMessages();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    async function deleteAllMessages() {
+        if (!confirm('⚠️ هل أنت متأكد من حذف جميع الرسائل؟')) return;
+        try {
+            await fetch(`${API}/messages`, { method: 'DELETE' });
+            loadMessages();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // USERS
+    // ============================================================
+    async function loadUsers() {
+        try {
+            const res = await fetch(`${API}/users`);
+            const data = await res.json();
+            const users = data.users || [];
+            const container = document.getElementById('usersList');
+            
+            if (users.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fa-regular fa-user"></i><h4>لا توجد مستخدمين</h4></div>`;
+                return;
+            }
+
+            let html = `<table><thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>تاريخ التسجيل</th><th>الإجراءات</th></tr></thead><tbody>`;
+            users.forEach((u, i) => {
+                const isAdmin = u.role === 'admin';
+                html += `<tr>
+                    <td>${i+1}</td>
+                    <td>${u.name}</td>
+                    <td>${u.email}</td>
+                    <td><span class="badge-status ${isAdmin ? 'active' : 'pending'}">${isAdmin ? '👑 أدمن' : '👤 مستخدم'}</span></td>
+                    <td>${u.createdAt ? new Date(u.createdAt).toLocaleDateString('ar-EG') : '-'}</td>
+                    <td>
+                        ${!isAdmin ? `<button class="btn-sm btn-primary" onclick="makeAdmin(${u.id})">جعل أدمن</button>` : ''}
+                        <button class="btn-sm btn-danger" onclick="deleteUser(${u.id})"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (e) { console.error(e); }
+    }
+
+    async function makeAdmin(id) {
+        try {
+            await fetch(`${API}/users/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role: 'admin' })
+            });
+            loadUsers();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    async function deleteUser(id) {
+        if (!confirm('⚠️ هل أنت متأكد من حذف المستخدم؟')) return;
+        try {
+            await fetch(`${API}/users/${id}`, { method: 'DELETE' });
+            loadUsers();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // PRODUCTS
+    // ============================================================
+    document.getElementById('productForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pName').value;
+        const description = document.getElementById('pDesc').value;
+        const price = document.getElementById('pPrice').value;
+        const category = document.getElementById('pCategory').value;
+        const image = document.getElementById('pImage').value;
+        try {
+            const res = await fetch(`${API}/products`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description, price, category, image })
+            });
+            if ((await res.json()).success) {
+                document.getElementById('productForm').reset();
+                loadProducts();
+                loadDashboard();
+            }
+        } catch (e) { alert('❌ حدث خطأ'); }
+    });
+
+    async function loadProducts() {
+        try {
+            const res = await fetch(`${API}/products`);
+            const data = await res.json();
+            const products = data.products || [];
+            const container = document.getElementById('productsList');
+            
+            if (products.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fa-solid fa-box"></i><h4>لا توجد منتجات</h4></div>`;
+                return;
+            }
+
+            let html = `<table><thead><tr><th>#</th><th>الاسم</th><th>الوصف</th><th>السعر</th><th>التصنيف</th><th>الإجراءات</th></tr></thead><tbody>`;
+            products.forEach((p, i) => {
+                html += `<tr>
+                    <td>${i+1}</td>
+                    <td>${p.name}</td>
+                    <td>${p.description}</td>
+                    <td>${p.price || '-'}</td>
+                    <td>${p.category || 'عام'}</td>
+                    <td>
+                        <button class="btn-sm btn-danger" onclick="deleteProduct(${p.id})"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (e) { console.error(e); }
+    }
+
+    async function deleteProduct(id) {
+        if (!confirm('⚠️ حذف المنتج؟')) return;
+        try {
+            await fetch(`${API}/products/${id}`, { method: 'DELETE' });
+            loadProducts();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // GALLERY
+    // ============================================================
+    document.getElementById('galleryForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const image = document.getElementById('gImage').value;
+        const title = document.getElementById('gTitle').value;
+        try {
+            const res = await fetch(`${API}/gallery`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image, title })
+            });
+            if ((await res.json()).success) {
+                document.getElementById('galleryForm').reset();
+                loadGallery();
+                loadDashboard();
+            }
+        } catch (e) { alert('❌ حدث خطأ'); }
+    });
+
+    async function loadGallery() {
+        try {
+            const res = await fetch(`${API}/gallery`);
+            const data = await res.json();
+            const gallery = data.gallery || [];
+            const container = document.getElementById('galleryList');
+            
+            if (gallery.length === 0) {
+                container.innerHTML = `<div class="col-12"><div class="empty-state"><i class="fa-regular fa-image"></i><h4>لا توجد صور</h4></div></div>`;
+                return;
+            }
+
+            let html = '';
+            gallery.forEach(g => {
+                html += `
+                    <div class="col-md-3 col-6">
+                        <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.05);">
+                            <img src="${g.image}" style="width:100%;height:180px;object-fit:cover;" onerror="this.src='https://via.placeholder.com/300x180/2E7D32/fff?text=No+Image'">
+                            <div style="padding:10px;text-align:center;">
+                                <p style="font-size:13px;margin:0;">${g.title || 'صورة'}</p>
+                                <button class="btn-sm btn-danger mt-2" onclick="deleteGallery(${g.id})"><i class="fa-regular fa-trash-can"></i> حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        } catch (e) { console.error(e); }
+    }
+
+    async function deleteGallery(id) {
+        if (!confirm('⚠️ حذف الصورة؟')) return;
+        try {
+            await fetch(`${API}/gallery/${id}`, { method: 'DELETE' });
+            loadGallery();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // REVIEWS
+    // ============================================================
+    async function loadReviews() {
+        try {
+            const res = await fetch(`${API}/reviews`);
+            const data = await res.json();
+            const reviews = data.reviews || [];
+            const container = document.getElementById('reviewsList');
+            
+            if (reviews.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fa-regular fa-star"></i><h4>لا توجد تقييمات</h4></div>`;
+                return;
+            }
+
+            let html = `<table><thead><tr><th>#</th><th>الاسم</th><th>التقييم</th><th>التعليق</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>`;
+            reviews.forEach((r, i) => {
+                html += `<tr>
+                    <td>${i+1}</td>
+                    <td>${r.name}</td>
+                    <td>${'⭐'.repeat(r.rating)}</td>
+                    <td>${r.comment}</td>
+                    <td style="font-size:12px;">${r.date || '-'}</td>
+                    <td><span class="badge-status ${r.approved ? 'active' : 'pending'}">${r.approved ? '✅ مقبول' : '⏳ قيد المراجعة'}</span></td>
+                    <td>
+                        <button class="btn-sm ${r.approved ? 'btn-warning' : 'btn-success'}" onclick="toggleReview(${r.id}, ${!r.approved})">${r.approved ? 'إيقاف' : 'تفعيل'}</button>
+                        <button class="btn-sm btn-danger" onclick="deleteReview(${r.id})"><i class="fa-regular fa-trash-can"></i></button>
+                    </td>
+                </tr>`;
+            });
+            html += `</tbody></table>`;
+            container.innerHTML = html;
+        } catch (e) { console.error(e); }
+    }
+
+    async function toggleReview(id, approved) {
+        try {
+            await fetch(`${API}/reviews/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ approved })
+            });
+            loadReviews();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    async function deleteReview(id) {
+        if (!confirm('⚠️ حذف التقييم؟')) return;
+        try {
+            await fetch(`${API}/reviews/${id}`, { method: 'DELETE' });
+            loadReviews();
+            loadDashboard();
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // SETTINGS
+    // ============================================================
+    async function loadSettings() {
+        try {
+            const res = await fetch(`${API}/settings`);
+            const data = await res.json();
+            const s = data.settings || {};
+            document.getElementById('sSiteName').value = s.siteName || '';
+            document.getElementById('sEmail').value = s.email || '';
+            document.getElementById('sPhone').value = s.phone || '';
+            document.getElementById('sWhatsapp').value = s.whatsapp || '';
+            document.getElementById('sAddress').value = s.address || '';
+            document.getElementById('sFacebook').value = s.facebook || '';
+            document.getElementById('sInstagram').value = s.instagram || '';
+            document.getElementById('sAbout').value = s.aboutText || '';
+        } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const siteName = document.getElementById('sSiteName').value;
+        const email = document.getElementById('sEmail').value;
+        const phone = document.getElementById('sPhone').value;
+        const whatsapp = document.getElementById('sWhatsapp').value;
+        const address = document.getElementById('sAddress').value;
+        const facebook = document.getElementById('sFacebook').value;
+        const instagram = document.getElementById('sInstagram').value;
+        const aboutText = document.getElementById('sAbout').value;
+        try {
+            const res = await fetch(`${API}/settings`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ siteName, email, phone, whatsapp, facebook, instagram, address, aboutText })
+            });
+            if ((await res.json()).success) {
+                alert('✅ تم حفظ الإعدادات بنجاح!');
+            }
+        } catch (e) { alert('❌ حدث خطأ'); }
+    });
+
+    // ============================================================
+    // DELETE ALL DATA
+    // ============================================================
+    async function deleteAllData() {
+        if (!confirm('⚠️ هل أنت متأكد من حذف كل البيانات؟ (الرسائل، المنتجات، الصور، التقييمات)')) return;
+        try {
+            await Promise.all([
+                fetch(`${API}/messages`, { method: 'DELETE' }),
+                fetch(`${API}/products`, { method: 'DELETE' }),
+                fetch(`${API}/gallery`, { method: 'DELETE' }),
+                fetch(`${API}/reviews`, { method: 'DELETE' })
+            ]);
+            loadDashboard();
+            alert('✅ تم حذف جميع البيانات');
+        } catch (e) { alert('❌ حدث خطأ'); }
+    }
+
+    // ============================================================
+    // AUTO LOAD
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        loadDashboard();
+    });
+
+    setInterval(() => {
+        const activeTab = document.querySelector('.section.active');
+        if (activeTab) {
+            const id = activeTab.id;
+            if (id === 'dashboard') loadDashboard();
+            else if (id === 'messages') loadMessages();
+            else if (id === 'users') loadUsers();
+            else if (id === 'products') loadProducts();
+            else if (id === 'gallery') loadGallery();
+            else if (id === 'reviews') loadReviews();
+        }
+    }, 30000);
+</script>
+
+</body>
+</html>
